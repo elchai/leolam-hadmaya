@@ -1,0 +1,8 @@
+{
+  "hosting": {
+    "site": "leolam-matzeva",
+    "public": ".",
+    "ignore": ["firebase.json", "README.md", "public/**", "**/.*"],
+    "headers": [{ "source": "**", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }]
+  }
+}
