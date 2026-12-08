@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>הדמיית מצבה לדוגמה · לעולם מצבות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg1:#12325e; --bg2:#0a1830; --bg3:#060d1c; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.12); --txt:#eaf1ff; --mut:#9fb3d6; --acc:#7cc4ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Heebo, system-ui, sans-serif; color:var(--txt); min-height:100vh;
+    background:radial-gradient(ellipse at 50% -10%, var(--bg1), var(--bg2) 55%, var(--bg3)); }
+  .draft { position:sticky; top:0; z-index:5; text-align:center; padding:8px 12px; font-size:14px; font-weight:500;
+    background:#f2c14e; color:#2b2100; text-wrap:balance; }
+  header { max-width:1180px; margin:22px auto 6px; padding:0 18px; }
+  h1 { margin:0; font-size:clamp(26px,3.4vw,38px); font-weight:800; text-wrap:balance;
+    background:linear-gradient(90deg,#fff,#9fd3ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  header p { margin:6px 0 0; color:var(--mut); text-wrap:balance; }
+  main { max-width:1180px; margin:18px auto 40px; padding:0 18px; display:grid; grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr); gap:18px; }
+  @media (max-width:900px){ main { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; backdrop-filter:blur(10px); }
+  .stage { padding:10px; position:sticky; top:52px; align-self:start; }
+  @media (max-width:900px){ .stage { position:static; } }
+  .stage svg { width:100%; height:auto; display:block; border-radius:14px;
+    background:radial-gradient(ellipse at 50% 30%, #e9eef5 0%, #c9d3df 60%, #aab6c4 100%); }
+  .summary { padding:10px 6px 4px; color:var(--mut); font-size:14px; text-wrap:balance; }
+  .panel { padding:16px; display:flex; flex-direction:column; gap:16px; }
+  fieldset { border:0; margin:0; padding:0; }
+  legend { font-weight:700; margin-bottom:8px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--txt); border-radius:999px;
+    padding:7px 13px; font:inherit; font-size:14px; cursor:pointer; display:inline-flex; align-items:center; gap:7px; transition:transform .15s, border-color .15s, box-shadow .15s; }
+  .chip:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(124,196,255,.18); }
+  .chip[aria-pressed="true"] { border-color:var(--acc); background:rgba(124,196,255,.16); }
+  .sw { width:16px; height:16px; border-radius:50%; border:1px solid rgba(255,255,255,.4); }
+  label.f { display:block; font-size:13px; color:var(--mut); margin:8px 0 4px; }
+  input[type=text] { width:100%; padding:9px 11px; border-radius:10px; border:1px solid var(--line); background:rgba(0,0,0,.25); color:var(--txt); font:inherit; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .checks { display:flex; flex-wrap:wrap; gap:14px; font-size:14px; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; }
+  .btn { border:0; border-radius:12px; padding:11px 16px; font:inherit; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:8px; text-decoration:none; }
+  .btn.wa { background:#25d366; color:#06331a; }
+  .btn.req { background:rgba(255,255,255,.1); color:var(--mut); cursor:not-allowed; position:relative; }
+  .btn.req:hover::after, .btn.req:focus::after { content:attr(data-tip); position:absolute; bottom:calc(100% + 8px); right:0; width:240px;
+    background:#0b1a33; color:var(--txt); border:1px solid var(--line); padding:8px 10px; border-radius:10px; font-weight:400; font-size:13px; }
+  .note { font-size:13px; color:var(--mut); text-wrap:balance; }
+  .toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:#0b1a33; border:1px solid var(--line); padding:10px 14px; border-radius:12px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .toast.on { opacity:1; }
+  @media (prefers-reduced-motion:reduce){ * { transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="draft">הדמיה לדוגמה לבדיקת כיוון · הטקסטים, הגוונים והמידות זמניים ויעודכנו לפי הקטלוג והספק</div>
+<header>
+  <h1>מעצבים מצבה ורואים אותה מיד</h1>
+  <p>בחרו סוג קבורה, אבן, צורת ראש ואותיות. ההדמיה מתעדכנת בכל בחירה ואפשר לשתף אותה עם המשפחה.</p>
+</header>
+<main>
+  <section class="card stage" aria-label="הדמיית המצבה">
+    <svg id="view" viewBox="0 0 760 540" role="img" aria-label="הדמיית מצבה"></svg>
+    <div class="summary" id="summary"></div>
+  </section>
+  <section class="card panel" aria-label="בחירות">
+    <fieldset><legend>סוג קבורה</legend><div class="chips" data-key="burial"></div></fieldset>
+    <fieldset><legend>סוג אבן</legend><div class="chips" data-key="stone"></div></fieldset>
+    <fieldset><legend>צורת ראש המצבה</legend><div class="chips" data-key="head"></div></fieldset>
+    <fieldset><legend>מסגרת</legend><div class="chips" data-key="frame"></div></fieldset>
+    <fieldset><legend>אותיות</legend><div class="chips" data-key="letters"></div></fieldset>
+    <fieldset><legend>תוספות</legend>
+      <div class="checks">
+        <label><input type="checkbox" id="candle"> בית נרות</label>
+        <label><input type="checkbox" id="vase"> כד פרחים</label>
+      </div>
+    </fieldset>
+    <fieldset><legend>הכיתוב (טקסט לדוגמה)</legend>
+      <div id="p1">
+        <label class="f" for="n1">שם הנפטר/ת</label><input type="text" id="n1">
+        <div class="two">
+          <div><label class="f" for="r1">בן/בת</label><input type="text" id="r1"></div>
+          <div><label class="f" for="d1">תאריך פטירה</label><input type="text" id="d1"></div>
+        </div>
+      </div>
+      <div id="p2">
+        <label class="f" for="n2">שם נוסף (זוגית)</label><input type="text" id="n2">
+        <div class="two">
+          <div><label class="f" for="r2">בן/בת</label><input type="text" id="r2"></div>
+          <div><label class="f" for="d2">תאריך פטירה</label><input type="text" id="d2"></div>
+        </div>
+      </div>
+    </fieldset>
+    <div class="actions">
+      <a class="btn wa" id="share" href="#" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.4 9.4 0 0 1 9.43 9.44c0 5.2-4.23 9.43-9.44 9.43m8.03-17.46A11.3 11.3 0 0 0 12.05.7C5.8.7.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.3l5.7-1.5a11.3 11.3 0 0 0 5.43 1.38h.01c6.26 0 11.35-5.1 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02"/></svg>
+        שתפו בוואצאפ
+      </a>
+      <span class="btn req" id="req" role="button" tabindex="0" aria-disabled="true" data-tip="שליחת בקשה תחובר למערכת ה-CRM בשלב ההטמעה באתר">שליחת בקשה להצעת מחיר</span>
+    </div>
+    <p class="note">ההדמיה היא שלב ראשון לבדיקת הכיוון. המחירים יוצגו כאן אחרי שמחירון הספק יושלם במערכת התמחור.</p>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const OPT = {
+  burial: [['single','יחיד'],['double','זוגית'],['half','חצי מצבה'],['wall','סנהדרין (קיר)']],
+  stone: [
+    ['jerusalem','אבן ירושלמית','#e6dac0','lime'],['hebron','אבן חברון','#d6c39b','lime'],['galil','אבן גלילית','#cdbf9f','lime'],
+    ['turkish','שיש טורקי','#f2eee8','marble'],['crema','שיש קרמה לבן','#eee4d2','marble'],
+    ['black','גרניט שחור','#1f2024','granite'],['red','גרניט אדום','#7b2f2b','granite'],['sardo','גרניט סרדו','#b8b5af','granite'],
+    ['orion','גרניט אוריון','#2b3652','granite'],['tova','טובה אפור','#8e9297','granite']],
+  head: [['round','מעוגל'],['heart','לב'],['torah','ספר תורה'],['wave','קיר גלי'],['flat','קיר ישר']],
+  frame: [['none','ללא'],['same','מסגרת חלקה'],['black','מסגרת גרניט שחור'],['pebbles','חלוקי נחל']],
+  letters: [['paint','חריטה בצבע'],['lead','עופרת'],['gold','זהב'],['bronze','ברונזה']]
+};
+const DEF = { burial:'single', stone:'jerusalem', head:'round', frame:'same', letters:'paint', candle:true, vase:false,
+  n1:'ישראל ישראלי', r1:'בן אברהם ושרה', d1:'נלב"ע ט"ו בשבט תשפ"ו',
+  n2:'שרה ישראלי', r2:'בת יעקב ורחל', d2:'נלב"ע ג\' באב תשפ"ו' };
+const S = Object.assign({}, DEF);
+try { const q = new URLSearchParams(location.search); for (const k of Object.keys(DEF)) if (q.has(k)) S[k] = typeof DEF[k]==='boolean' ? q.get(k)==='1' : q.get(k); } catch {}
+
+const $ = (id) => document.getElementById(id);
+const stoneOf = (id) => OPT.stone.find(s => s[0]===id) || OPT.stone[0];
+const nameOf = (k, id) => (OPT[k].find(o => o[0]===id) || [,''])[1];
+const hex = (h) => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+const mix = (h, t, a) => { const c=hex(h), d=hex(t); return '#'+c.map((v,i)=>Math.round(v+(d[i]-v)*a).toString(16).padStart(2,'0')).join(''); };
+const lum = (h) => { const [r,g,b]=hex(h); return (0.299*r+0.587*g+0.114*b)/255; };
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Oblique projection: x right, y up, z back.
+const KX = 0.55, KY = 0.36;
+let OX = 0, OY = 0;
+const P = (x, y, z) => [OX + x + z*KX, OY - y - z*KY];
+const pts = (...a) => a.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
+const poly = (fill, arr, extra='') => `<polygon points="${pts(...arr)}" fill="${fill}" ${extra}/>`;
+
+// Head outline in face coordinates (x 0..w, y 0..h), drawn on a plane of constant z.
+function headPath(shape, w, h, z, y0) {
+  const p = (x, y) => P(x, y0 + y, z).map(n => n.toFixed(1)).join(',');
+  switch (shape) {
+    case 'heart': return `M${p(0,0)} L${p(0,h*.72)} C${p(0,h*1.04)} ${p(w*.5,h*1.04)} ${p(w*.5,h*.8)} C${p(w*.5,h*1.04)} ${p(w,h*1.04)} ${p(w,h*.72)} L${p(w,0)} Z`;
+    case 'torah': return `M${p(0,0)} L${p(0,h*.8)} Q${p(0,h)} ${p(w*.25,h)} Q${p(w*.5,h)} ${p(w*.5,h*.8)} Q${p(w*.5,h)} ${p(w*.75,h)} Q${p(w,h)} ${p(w,h*.8)} L${p(w,0)} Z`;
+    case 'wave': { let d = `M${p(0,0)} L${p(0,h*.86)}`; const n=24; for (let i=1;i<=n;i++){ const x=w*i/n; d+=` L${p(x, h*.86 + Math.sin(i/n*Math.PI*2)*h*.06)}`; } return d+` L${p(w,0)} Z`; }
+    case 'flat': return `M${p(0,0)} L${p(0,h*.92)} L${p(w,h*.92)} L${p(w,0)} Z`;
+    default: return `M${p(0,0)} L${p(0,h*.8)} Q${p(w*.5,h*1.12)} ${p(w,h*.8)} L${p(w,0)} Z`;
+  }
+}
+
+function render() {
+  const st = stoneOf(S.stone); const base = st[2]; const kind = st[3];
+  const dark = lum(base) < .35;
+  const B = S.burial;
+  const dims = { single:{W:250,L:250,H:56,h:210}, double:{W:420,L:250,H:56,h:200}, half:{W:250,L:120,H:46,h:170}, wall:{W:330,L:46,H:34,h:300} }[B];
+  const { W, L, H, h } = dims; const t = B==='wall' ? 34 : 24;
+  OX = (760 - (W + L*KX)) / 2; OY = 470 + (L*KY)/2 - 40;
+  const front = base, top = mix(base,'#ffffff',.18), side = mix(base,'#000000',.28), edge = mix(base,'#000000',.45);
+  const frameCol = S.frame==='black' ? '#1f2024' : S.frame==='pebbles' ? '#cfc8bb' : mix(base,'#ffffff',.08);
+  const fill = (c) => `fill="${c}" filter="url(#g-${kind})"`;
+  let s = `<defs>
+    <filter id="g-lime"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="3" seed="4"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .22"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" result="n"/><feBlend in="SourceGraphic" in2="n" mode="multiply"/></filter>
+    <filter id="g-marble"><feTurbulence type="turbulence" baseFrequency=".012 .03" numOctaves="4" seed="9"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .16"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" result="n"/><feBlend in="SourceGraphic" in2="n" mode="multiply"/></filter>
+    <filter id="g-granite"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="2"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.35"/><feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" result="n"/><feBlend in="n" in2="SourceGraphic" mode="screen"/></filter>
+    <filter id="emb"><feDropShadow dx="0.6" dy="0.8" stdDeviation="0.3" flood-color="#000" flood-opacity=".45"/></filter>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e08a"/><stop offset=".5" stop-color="#c9a13e"/><stop offset="1" stop-color="#8d6a1f"/></linearGradient>
+    <linearGradient id="bronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a066"/><stop offset=".55" stop-color="#9b6331"/><stop offset="1" stop-color="#6a4120"/></linearGradient>
+    <radialGradient id="shadow"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>`;
+  // ground shadow
+  const c = P(W/2, 0, L/2);
+  s += `<ellipse cx="${c[0]+18}" cy="${c[1]+10}" rx="${W*.72 + L*.3}" ry="${L*.28 + 34}" fill="url(#shadow)"/>`;
+
+  // ledger box (z 0..L, y 0..H)
+  s += poly(side, [P(W,0,0),P(W,0,L),P(W,H,L),P(W,H,0)], `filter="url(#g-${kind})"`);
+  s += poly(top, [P(0,H,0),P(W,H,0),P(W,H,L),P(0,H,L)], `filter="url(#g-${kind})"`);
+  s += poly(front, [P(0,0,0),P(W,0,0),P(W,H,0),P(0,H,0)], `filter="url(#g-${kind})"`);
+  s += `<polyline points="${pts(P(0,H,0),P(W,H,0),P(W,H,L))}" fill="none" stroke="${mix(base,'#ffffff',.4)}" stroke-width="1.2" opacity=".7"/>`;
+
+  // frame / inner panel on top of the ledger
+  if (B !== 'wall' && S.frame !== 'none') {
+    const m = 18, zz = L - t - 6;
+    if (S.frame === 'pebbles') {
+      s += poly(mix(frameCol,'#000000',.1), [P(m,H,m),P(W-m,H,m),P(W-m,H,zz),P(m,H,zz)]);
+      let seed = 7; const rnd = () => (seed = (seed*9301+49297)%233280)/233280;
+      for (let i=0;i<Math.round(W*L/260);i++){ const q=P(m+rnd()*(W-2*m), H, m+rnd()*(zz-m)); s+=`<ellipse cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" rx="${(3+rnd()*3).toFixed(1)}" ry="${(2+rnd()*1.6).toFixed(1)}" fill="${mix('#d8d1c4','#6b645a',rnd()*.6)}"/>`; }
+    } else {
+      s += poly(frameCol, [P(m,H,m),P(W-m,H,m),P(W-m,H,zz),P(m,H,zz)], `filter="url(#g-${S.frame==='black'?'granite':kind})"`);
+      s += poly(mix(base,'#000000',.06), [P(m+14,H,m+14),P(W-m-14,H,m+14),P(W-m-14,H,zz-10),P(m+14,H,zz-10)], `filter="url(#g-${kind})"`);
+    }
+    if (B === 'double') s += `<line x1="${P(W/2,H,0)[0]}" y1="${P(W/2,H,0)[1]}" x2="${P(W/2,H,zz)[0]}" y2="${P(W/2,H,zz)[1]}" stroke="${edge}" stroke-width="2" opacity=".55"/>`;
+  }
+
+  // headstone: extrusion from back (z=L) to front (z=L-t), sitting on the ledger
+  const z1 = L - t, y0 = H;
+  for (let i = 10; i >= 1; i--) s += `<path d="${headPath(S.head, W, h, z1 + t*i/10, y0)}" fill="${mix(side,'#000000',.08*(i/10))}"/>`;
+  s += `<path d="${headPath(S.head, W, h, z1, y0)}" ${fill(front)} stroke="${mix(base,'#ffffff',.35)}" stroke-width="1"/>`;
+
+  // inscription
+  const L_ = S.letters;
+  const ink = L_==='gold' ? 'url(#gold)' : L_==='bronze' ? 'url(#bronze)' : L_==='lead' ? (dark ? '#c9cdd2' : '#4b5058') : (dark ? '#f4f1ea' : '#1b1b1d');
+  const emb = (L_==='lead' || L_==='bronze' || L_==='gold') ? 'filter="url(#emb)"' : '';
+  const textBlock = (cx, lines, scale) => {
+    let out = ''; let y = y0 + h*.68;
+    lines.forEach(([txt, size, weight]) => {
+      const q = P(cx, y, z1);
+      out += `<text x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" text-anchor="middle" font-family="'Frank Ruhl Libre', serif" font-size="${(size*scale).toFixed(1)}" font-weight="${weight}" fill="${ink}" ${emb}>${esc(txt)}</text>`;
+      y -= size*scale*1.32;
+    });
+    return out;
+  };
+  const block = (n, r, d) => [['פ"נ', 20, 700], [n, 24, 700], [r, 16, 500], [d, 15, 500], ['ת.נ.צ.ב.ה', 16, 700]].filter(x => x[0]);
+  if (B === 'double') {
+    s += textBlock(W*.27, block(S.n1, S.r1, S.d1), .86) + textBlock(W*.73, block(S.n2, S.r2, S.d2), .86);
+    const a = P(W/2, y0 + h*.12, z1), b = P(W/2, y0 + h*.74, z1);
+    s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${ink}" stroke-width="1.2" opacity=".55"/>`;
+  } else {
+    s += textBlock(W/2, block(S.n1, S.r1, S.d1), B==='wall' ? 1.15 : B==='half' ? .8 : 1);
+  }
+
+  // additions on the ledger
+  if (S.candle && B !== 'wall') {
+    const bx = 26, bz = 22, bw = 40, bh = 46, bd = 34;
+    const cbox = '#e9e6df';
+    s += poly(mix(cbox,'#000000',.25), [P(bx+bw,H,bz),P(bx+bw,H,bz+bd),P(bx+bw,H+bh,bz+bd),P(bx+bw,H+bh,bz)]);
+    s += poly(mix(cbox,'#ffffff',.2), [P(bx,H+bh,bz),P(bx+bw,H+bh,bz),P(bx+bw,H+bh,bz+bd),P(bx,H+bh,bz+bd)]);
+    s += poly(cbox, [P(bx,H,bz),P(bx+bw,H,bz),P(bx+bw,H+bh,bz),P(bx,H+bh,bz)]);
+    s += poly('#8fb8d8', [P(bx+8,H+8,bz),P(bx+bw-8,H+8,bz),P(bx+bw-8,H+bh-8,bz),P(bx+8,H+bh-8,bz)], 'opacity=".75"');
+    const f = P(bx+bw/2, H+18, bz);
+    s += `<ellipse cx="${f[0]}" cy="${f[1]}" rx="4" ry="8" fill="#ffb53d"/><ellipse cx="${f[0]}" cy="${f[1]+2}" rx="2" ry="4" fill="#fff4c2"/>`;
+  }
+  if (S.vase && B !== 'wall') {
+    const v = P(W-44, H, 30);
+    s += `<path d="M${v[0]-12},${v[1]} L${v[0]-16},${v[1]-30} Q${v[0]},${v[1]-40} ${v[0]+16},${v[1]-30} L${v[0]+12},${v[1]} Z" fill="#6f7680"/>`;
+    for (const [dx, dy, col] of [[-10,-48,'#e45d6a'],[0,-56,'#f2d24b'],[10,-47,'#ffffff'],[-3,-44,'#e45d6a'],[6,-52,'#c86ad8']]) {
+      s += `<line x1="${v[0]}" y1="${v[1]-32}" x2="${v[0]+dx}" y2="${v[1]+dy+4}" stroke="#3f7d3a" stroke-width="1.6"/><circle cx="${v[0]+dx}" cy="${v[1]+dy}" r="5.5" fill="${col}"/>`;
+    }
+  }
+  $('view').innerHTML = s;
+  const parts = [nameOf('burial',B), nameOf('stone',S.stone), 'ראש ' + nameOf('head',S.head), nameOf('frame',S.frame), 'אותיות ' + nameOf('letters',S.letters)];
+  if (S.candle) parts.push('בית נרות'); if (S.vase) parts.push('כד פרחים');
+  $('summary').textContent = parts.filter(p => p && p !== 'ללא').join(' · ');
+  $('p2').style.display = B === 'double' ? '' : 'none';
+  // share link carries the full design
+  const q = new URLSearchParams(); for (const k of Object.keys(DEF)) q.set(k, typeof S[k]==='boolean' ? (S[k]?'1':'0') : S[k]);
+  const url = location.origin + location.pathname + '?' + q.toString();
+  history.replaceState(null, '', '?' + q.toString());
+  $('share').href = 'https://wa.me/?text=' + encodeURIComponent('המצבה שעיצבנו: ' + $('summary').textContent + '\n' + url);
+}
+
+for (const box of document.querySelectorAll('.chips')) {
+  const key = box.dataset.key;
+  for (const o of OPT[key]) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.v = o[0];
+    b.innerHTML = (key==='stone' ? `<span class="sw" style="background:${o[2]}"></span>` : '') + esc(o[1]);
+    b.onclick = () => { S[key] = o[0]; sync(); };
+    box.appendChild(b);
+  }
+}
+function sync() {
+  for (const box of document.querySelectorAll('.chips')) for (const b of box.children) b.setAttribute('aria-pressed', String(S[box.dataset.key] === b.dataset.v));
+  render();
+}
+for (const id of ['n1','r1','d1','n2','r2','d2']) { $(id).value = S[id]; $(id).addEventListener('input', e => { S[id] = e.target.value; render(); }); }
+for (const id of ['candle','vase']) { $(id).checked = S[id]; $(id).addEventListener('change', e => { S[id] = e.target.checked; render(); }); }
+const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); };
+$('req').addEventListener('click', () => toast($('req').dataset.tip));
+$('req').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toast($('req').dataset.tip); } });
+document.fonts && document.fonts.ready.then(render);
+sync();
+</script>
+</body>
+</html>
